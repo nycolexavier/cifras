@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administração · Cifras</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin">
+  <header class="topbar">
+    <a href="./" class="brand"><span class="logo" aria-hidden="true">♪</span> Cifras · Administração</a>
+  </header>
+  <main>
+    <section>
+      <h2>1. Gerar o arquivo de músicas a partir do PDF</h2>
+      <p>Escolha o PDF do livro de cifras. Ele é lido só neste navegador e não é enviado para nenhum lugar.</p>
+      <input type="file" id="pdf" accept="application/pdf">
+      <p id="status" class="note"></p>
+      <progress id="prog" value="0" max="1" hidden></progress>
+      <div id="result" hidden>
+        <p><strong id="summary"></strong></p>
+        <label><input type="checkbox" id="with-edits" checked> Incluir as edições feitas neste aparelho</label>
+        <p><button type="button" class="btn" id="download">Baixar musicas.json</button></p>
+        <details><summary>Ver títulos encontrados</summary><ol id="titles"></ol></details>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Publicar no site</h2>
+      <ol>
+        <li>Abra a pasta <code>dados</code> do repositório no GitHub:
+          <a href="https://github.com/nycolexavier/cifras/upload/main/dados" target="_blank" rel="noopener">enviar arquivo para dados/</a>.</li>
+        <li>Arraste o <code>musicas.json</code> baixado e clique em <em>Commit changes</em>.</li>
+        <li>Em um ou dois minutos o site mostra as músicas para todo mundo.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Publicar edições feitas no site</h2>
+      <p>Quem edita uma cifra no site salva a mudança só no próprio aparelho. Para que todos vejam, baixe aqui o arquivo publicado já com as edições deste aparelho e envie para a pasta <code>dados</code> do mesmo jeito.</p>
+      <p><button type="button" class="btn ghost" id="download-current">Baixar arquivo atual + edições</button></p>
+      <p id="status2" class="note"></p>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script type="module" src="js/converter.js"></script>
+</body>
+</html>
